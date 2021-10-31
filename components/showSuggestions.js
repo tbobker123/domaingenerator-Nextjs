@@ -56,7 +56,7 @@ const ShowTheSuggestions = (props) => (
       </div>
     </div>
     <div className="row">
-      <ShowSuggestions suggestions={props.suggestions} />
+      <ShowSuggestions suggestions={props.thesuggestions} />
     </div>
   </div>
 )

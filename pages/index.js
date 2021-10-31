@@ -58,7 +58,7 @@ function HomePage() {
   return (
    <div className="d-flex flex-column align-self-end bg-dark text-white align-items-center" style={{"height":"100vh","overflow":"auto"}}>
 
-      <Header handleSubmit={handleSubmit} setsuggestions={setSuggestions} />
+      <Header handleSubmit={handleSubmit} thesuggestions={setSuggestions} />
 
       <div className="bg-white align-self-stretch">
         {suggestions == null
