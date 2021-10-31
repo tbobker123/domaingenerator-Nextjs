@@ -6,7 +6,7 @@ export default function Header(props){
 
   const handleClick = (e) => {
     e.preventDefault();
-    props.setsuggestions(null);
+    props.thesuggestions(null);
     Router.push('/');
   }
 
