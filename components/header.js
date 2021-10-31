@@ -16,7 +16,7 @@ export default function Header(props){
       <div className="container">
         <h1>
           <Link href="/">
-            <a style={{"textDecoration": "none"}} className="text-dark font-weight-bold" onClick={handleClick}>DomainGenerator</a>
+            <a style={{"textDecoration": "none"}} className="text-dark" onClick={handleClick}>DomainGenerator</a>
           </Link>
         </h1>
       </div>
