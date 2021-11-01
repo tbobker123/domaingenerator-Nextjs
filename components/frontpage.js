@@ -3,14 +3,16 @@ import * as React from 'react';
 import styled from 'styled-components';
 import Card from 'react-bootstrap/Card'
 
-const Container = styled(({className, children, ...props}) => (
+const Container =  ({ className, children }) => (
   <div className={`align-self-stretch text-dark bg-white mb-4 ${className}`}>
     <div className="container">
       {children}
     </div>
   </div>
-))`
-  margin-top: 10px;
+);
+
+const StyledContainer = styled(Container)`
+  margin: 10px auto;
   width: 90%;
   .info-box{
     padding:20px;
@@ -32,7 +34,7 @@ export default function Frontpage() {
 
     return (
 
-    <Container>
+    <StyledContainer>
       <div className="row">
         <div className="col-xs-12 col-md-6 info-box">
           <h2>Why Use Our Generator?</h2>
@@ -58,7 +60,7 @@ export default function Frontpage() {
           <p>Domain generator verifies the availability of the generated domain name by running a DNS query. WHOIS lookups are much slower than DNS queries, but provide more information about who registered the name.</p>
           </div>
       </div>
-    </Container>
+    </StyledContainer>
   )
 
 }

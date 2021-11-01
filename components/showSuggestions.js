@@ -2,7 +2,7 @@ import styled from 'styled-components';
 import AddCircleIcon from '@mui/icons-material/AddCircle';
 
 const DomainItem = styled(({ className, ...props }) => (
-  <div className="col" key={props.key} className={className}>
+  <div className={`col ${className}`} key={props.key}>
     <a data-domain={props.domain} className="generated-domain-name" key={props.key} target="_blank" rel="noreferrer" href={"https://www.namecheap.com/domains/registration/results/?domain=" + props.domain}>
       {props.domain}
     </a>
@@ -15,14 +15,15 @@ const DomainItem = styled(({ className, ...props }) => (
     text-decoration:none;
     font-weight:normal;
   }
-  text-align: center;
+  text-align: left;
   padding: 15px;
+  background: #f5f7f6;
 `;
 
 
 const ShowSuggestions = styled(({ className, ...props }) => (
   <div className={className}>
-    {props.suggestions && props.suggestions.map((item,index)=>{
+    {props.showsuggestions && props.showsuggestions.map((item,index)=>{
       return (
         <DomainItem key={index} domain={item} />
       )
@@ -36,6 +37,9 @@ const ShowSuggestions = styled(({ className, ...props }) => (
   margin-bottom: 12vh;
   display: grid;
   align-items: center;
+  grid-gap: 10px;
+  font-weight:bold;
+  text-align:left;
   grid-template-columns: reapeat(1,1fr)
   @media (min-width: 600px) {
     grid-template-columns: reapeat(2,1fr);
@@ -43,9 +47,6 @@ const ShowSuggestions = styled(({ className, ...props }) => (
   @media (min-width: 900px) {
     grid-template-columns: auto auto auto auto;
   }
-  grid-gap: 10px;
-  font-weight:bold;
-  text-align:left;
 `;
 
 const ShowTheSuggestions = (props) => (
@@ -56,7 +57,7 @@ const ShowTheSuggestions = (props) => (
       </div>
     </div>
     <div className="row">
-      <ShowSuggestions suggestions={props.suggestions} />
+      <ShowSuggestions showsuggestions={props.suggestions} />
     </div>
   </div>
 )

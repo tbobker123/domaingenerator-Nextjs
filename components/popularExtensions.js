@@ -44,8 +44,9 @@ const Extension = styled( ({ className, ...props }) => {
     font-weight:normal;
     display:block;
   }
-  text-align: center;
+  text-align: left;
   padding: 15px;
+  background-color:#f5f7f6;
 `;
 
 

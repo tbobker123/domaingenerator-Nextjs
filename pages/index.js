@@ -47,6 +47,7 @@ function HomePage() {
           let domainnames = [];
 
           response.data.results.forEach(item => domainnames.push(item.name))
+          //console.log(domainnames);
           setSuggestions(domainnames);
         }).catch(function(error){
             console.log(error);
@@ -58,7 +59,7 @@ function HomePage() {
   return (
    <div className="d-flex flex-column align-self-end bg-dark text-white align-items-center" style={{"height":"100vh","overflow":"auto"}}>
 
-      <Header handleSubmit={handleSubmit} setsuggestions={setSuggestions} />
+      <Header handleSubmit={handleSubmit} thesuggestions={setSuggestions} />
 
       <div className="bg-white align-self-stretch">
         {suggestions == null
