@@ -12,7 +12,7 @@ function SearchBox (props){
         <IconButton sx={{ p: '10px' }} aria-label="menu">
           <MenuIcon />
         </IconButton>
-        <InputBase required="true"  sx={{ ml: 1, flex: 1 }} placeholder="Enter Keyword..." inputProps={{ 'aria-label': 'search google maps' }} name="name" />
+        <InputBase required={true}  sx={{ ml: 1, flex: 1 }} placeholder="Enter Keyword..." inputProps={{ 'aria-label': 'search google maps' }} name="name" />
         <IconButton type="submit" sx={{ p: '10px' }} aria-label="search">
           <SearchIcon />
         </IconButton>

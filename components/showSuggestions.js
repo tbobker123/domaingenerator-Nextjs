@@ -2,7 +2,7 @@ import styled from 'styled-components';
 import AddCircleIcon from '@mui/icons-material/AddCircle';
 
 const DomainItem = styled(({ className, ...props }) => (
-  <div className="col" key={props.key} className={className}>
+  <div className={`col ${className}`} key={props.key}>
     <a data-domain={props.domain} className="generated-domain-name" key={props.key} target="_blank" rel="noreferrer" href={"https://www.namecheap.com/domains/registration/results/?domain=" + props.domain}>
       {props.domain}
     </a>
@@ -22,7 +22,7 @@ const DomainItem = styled(({ className, ...props }) => (
 
 const ShowSuggestions = styled(({ className, ...props }) => (
   <div className={className}>
-    {props.suggestions && props.suggestions.map((item,index)=>{
+    {props.showsuggestions && props.showsuggestions.map((item,index)=>{
       return (
         <DomainItem key={index} domain={item} />
       )
@@ -56,7 +56,7 @@ const ShowTheSuggestions = (props) => (
       </div>
     </div>
     <div className="row">
-      <ShowSuggestions suggestions={props.thesuggestions} />
+      <ShowSuggestions showsuggestions={props.thesuggestions} />
     </div>
   </div>
 )
