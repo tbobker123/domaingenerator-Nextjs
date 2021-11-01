@@ -12,7 +12,7 @@ const Container =  ({ className, children }) => (
 );
 
 const StyledContainer = styled(Container)`
-  margin-top: 10px;
+  margin: 10px auto;
   width: 90%;
   .info-box{
     padding:20px;
