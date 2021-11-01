@@ -15,8 +15,9 @@ const DomainItem = styled(({ className, ...props }) => (
     text-decoration:none;
     font-weight:normal;
   }
-  text-align: center;
+  text-align: left;
   padding: 15px;
+  background: #f5f7f6;
 `;
 
 
@@ -36,6 +37,9 @@ const ShowSuggestions = styled(({ className, ...props }) => (
   margin-bottom: 12vh;
   display: grid;
   align-items: center;
+  grid-gap: 10px;
+  font-weight:bold;
+  text-align:left;
   grid-template-columns: reapeat(1,1fr)
   @media (min-width: 600px) {
     grid-template-columns: reapeat(2,1fr);
@@ -43,9 +47,6 @@ const ShowSuggestions = styled(({ className, ...props }) => (
   @media (min-width: 900px) {
     grid-template-columns: auto auto auto auto;
   }
-  grid-gap: 10px;
-  font-weight:bold;
-  text-align:left;
 `;
 
 const ShowTheSuggestions = (props) => (
@@ -56,7 +57,7 @@ const ShowTheSuggestions = (props) => (
       </div>
     </div>
     <div className="row">
-      <ShowSuggestions showsuggestions={props.thesuggestions} />
+      <ShowSuggestions showsuggestions={props.suggestions} />
     </div>
   </div>
 )

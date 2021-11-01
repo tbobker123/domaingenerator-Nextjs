@@ -21,7 +21,7 @@ export default function Header(props){
         </h1>
       </div>
     </div>
-    <div className="mb-5 mt-5 text-center bg-dark">
+    <div className=" p-4 mb-5 mt-5 text-center bg-dark">
         <h1 margin="0em">Looking for a catchy domain name?</h1>
         <p> Search our domain name generator for a memorable name</p>
         <SearchBox handleSubmit={props.handleSubmit} />

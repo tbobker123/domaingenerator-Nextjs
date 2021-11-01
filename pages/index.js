@@ -47,6 +47,7 @@ function HomePage() {
           let domainnames = [];
 
           response.data.results.forEach(item => domainnames.push(item.name))
+          //console.log(domainnames);
           setSuggestions(domainnames);
         }).catch(function(error){
             console.log(error);
