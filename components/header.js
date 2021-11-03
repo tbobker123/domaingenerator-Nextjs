@@ -1,6 +1,20 @@
 import Link from 'next/link'
 import SearchBox from './searchBox';
 import Router from 'next/router'
+import Image from 'next/image'
+import styled from 'styled-components';
+
+
+
+const Wrapper = styled.div`
+  width: 100%;
+  h1{
+    font-weight:600;
+  }
+  image{
+    border: 1px solid black;
+  }
+`;
 
 export default function Header(props){
 
@@ -10,22 +24,20 @@ export default function Header(props){
     Router.push('/');
   }
 
+
   return (
-    <>
-    <div className="bg-white align-self-stretch  p-2">
-      <div className="container">
-        <h1>
-          <Link href="/">
-            <a style={{"textDecoration": "none"}} className="text-dark" onClick={handleClick}>DomainGenerator</a>
-          </Link>
-        </h1>
-      </div>
+    <Wrapper>
+    <div className=" p-4 mb-5 mt-5 text-center">
+
+      <Link href="/">
+        <a style={{"textDecoration": "none"}} className="text-dark" onClick={handleClick}>
+        <h1 className="">Domain Generator</h1>
+        </a>
+      </Link>
+      <p className="text-dark">It all starts with a domain name</p>
+      <div className="mb-3"></div>
+      <SearchBox handleSubmit={props.handleSubmit} />
     </div>
-    <div className=" p-4 mb-5 mt-5 text-center bg-dark">
-        <h1 margin="0em">Looking for a catchy domain name?</h1>
-        <p> Search our domain name generator for a memorable name</p>
-        <SearchBox handleSubmit={props.handleSubmit} />
-    </div>
-    </>
+    </Wrapper>
   )
 }
