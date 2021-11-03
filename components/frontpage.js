@@ -20,12 +20,36 @@ const StyledContainer = styled(Container)`
     margin: 10px auto;
     border-radius: 10px;
   }
+  h1{
+    text-align:left;
+    font-size: 36px;
+    font-weight:900;
+  }
+  h3{
+      padding: 16px 0 0;
+      text-align: left;
+  }
+  h2{
+    font-size:20px;
+    font-weight:700;
+  }
   @media (min-width: 768px) {
     padding: 10px;
-    width: 100%;
+    width: 60%;
     .info-box{
       background: none;
       border-radius: 0;
+    }
+
+    h1{
+        font-size: 72px;
+        text-align:center;
+    }
+    h3{
+      font-size:20px;
+      font-weight:bold;
+      text-align:center;
+      padding: 24px 200px 0;
     }
   }
 `;
@@ -35,6 +59,11 @@ export default function Frontpage() {
     return (
 
     <StyledContainer>
+
+      <h1 className="text-dark"><strong>Domain Name Generator</strong></h1>
+      <h3 className="text-dark">Instantly generate creative domain name ideas by entering some words you want to include in your domain name.</h3>
+
+
       <div className="row">
         <div className="col-xs-12 col-md-6 info-box">
           <h2>Why Use Our Generator?</h2>
