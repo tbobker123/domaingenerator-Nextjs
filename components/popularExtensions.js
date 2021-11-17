@@ -1,7 +1,4 @@
 import styled from 'styled-components';
-import AddCircleIcon from '@mui/icons-material/AddCircle';
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"; // Import the FontAwesomeIcon component
-import { faCheckCircle, faExclamationCircle } from "@fortawesome/free-solid-svg-icons"; // import the icons you need
 
   const extensions = [
     'com',
@@ -31,11 +28,11 @@ const Extension = styled( ({ className, ...props }) => {
 
   return (
     <div className={`col text-left border-bottom border-1 pb-1` + className} key={props.key}>
-      <a data-domain={domain} className="generated-domain-name text-left" key={props.key} target="_blank" rel="noreferrer" href={"https://www.namecheap.com/domains/registration/results/?domain=" + domain}>
-      <span className="icon facheckcircle"><FontAwesomeIcon icon={faCheckCircle} color="green"></FontAwesomeIcon></span>
-      <span className="icon faexclationcircle"><FontAwesomeIcon icon={faExclamationCircle} color="orange"></FontAwesomeIcon></span>
-      <span>{domain}</span>
-      </a>
+        <a data-domain={domain} className="generated-domain-name text-left" key={props.key} target="_blank" rel="noreferrer" href={"https://www.namecheap.com/domains/registration/results/?domain=" + domain}>
+        <span className="m-1 fa-exclamation-circle"><i className={`fas fa-exclamation-circle`} style={{"display":"none"}}></i></span>
+        <span className="m-1 fa-check-circle"><i className={`fas fa-check-circle`} style={{"display":"none"}}></i></span>
+        <span>{domain}</span>
+        </a>
     </div>
   )
 })`
@@ -61,7 +58,7 @@ const PopularExtensionsWrapper = styled(({ className, ...props }) => (
   <div className={className}>
   {extensions.map((item, index) => {
     return (
-      <Extension key={index} ext={item} domain={props.domain} />
+      <Extension key={index} ext={item} domain={props.domain} icon={props.icon} />
     )
   })}
   </div>
@@ -93,11 +90,11 @@ const PopularExtensions = styled( ({className, ...props}) => (
     </div>
     <div className="row">
       <div className="col">
-        <h1 className="text-dark border-bottom border-5 pb-3"><AddCircleIcon /> Popular Extensions</h1>
+        <h1 className="text-dark border-bottom border-5 pb-3"><i className="fas fa-plus-circle"></i> Popular Extensions</h1>
       </div>
     </div>
     <div className="row">
-        <PopularExtensionsWrapper domain={props.domain} />
+        <PopularExtensionsWrapper domain={props.domain} icon={props.icon} />
     </div>
   </div>
 ))``;

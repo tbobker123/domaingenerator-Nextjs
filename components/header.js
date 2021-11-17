@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import SearchBox from './searchBox';
 import Router from 'next/router'
 import Image from 'next/image'
 import styled from 'styled-components';
@@ -14,30 +13,30 @@ const Wrapper = styled.div`
   image{
     border: 1px solid black;
   }
+  background: #e9ecef;
 `;
 
-export default function Header(props){
+export default function Header({children, ...props}){
 
   const handleClick = (e) => {
     e.preventDefault();
-    props.thesuggestions(null);
+    props.thesuggestions && props.thesuggestions(null)
     Router.push('/');
   }
 
 
   return (
-    <Wrapper>
-    <div className=" p-4 mb-5 mt-5 text-center">
+    <div>
+    <div className=" p-4 pb-0 mb-0 text-center">
 
       <Link href="/">
         <a style={{"textDecoration": "none"}} className="text-dark" onClick={handleClick}>
-        <h1 className="">Domain Generator</h1>
+        <Image src="/static/images/logo.svg" height={200} width={200} />
         </a>
       </Link>
-      <p className="text-dark">It all starts with a domain name</p>
       <div className="mb-3"></div>
-      <SearchBox handleSubmit={props.handleSubmit} />
+      {children}
     </div>
-    </Wrapper>
+    </div>
   )
 }
