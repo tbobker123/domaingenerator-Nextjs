@@ -1,13 +1,10 @@
 import styled from 'styled-components';
-import AddCircleIcon from '@mui/icons-material/AddCircle';
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"; // Import the FontAwesomeIcon component
-import { faCheckCircle, faExclamationCircle } from "@fortawesome/free-solid-svg-icons"; // import the icons you need
 
 const DomainItem = styled(({ className, ...props }) => (
   <div className={`col ${className}`} key={props.key}>
     <a data-domain={props.domain} className="generated-domain-name" key={props.key} target="_blank" rel="noreferrer" href={"https://www.namecheap.com/domains/registration/results/?domain=" + props.domain}>
-      <span className="icon facheckcircle"><FontAwesomeIcon icon={faCheckCircle} color="green"></FontAwesomeIcon></span>
-      <span className="icon faexclationcircle"><FontAwesomeIcon icon={faExclamationCircle} color="orange"></FontAwesomeIcon></span>
+    <span className="m-1 fa-exclamation-circle"><i className={`fas fa-exclamation-circle`} style={{"display":"none"}}></i></span>
+    <span className="m-1 fa-check-circle"><i className={`fas fa-check-circle`} style={{"display":"none"}}></i></span>
       <span>{props.domain}</span>
     </a>
   </div>
@@ -36,7 +33,7 @@ const ShowSuggestions = styled(({ className, ...props }) => (
   <div className={className}>
     {props.showsuggestions && props.showsuggestions.map((item,index)=>{
       return (
-        <DomainItem key={index} domain={item} />
+        <DomainItem key={index} domain={item} icon={props.icon} />
       )
     })}
   </div>
@@ -64,11 +61,11 @@ const ShowTheSuggestions = (props) => (
   <div className="container">
     <div className="row">
       <div className="col">
-        <h1 className="text-dark border-bottom border-5 pb-3"><AddCircleIcon /> Suggested Domains</h1>
+        <h1 className="text-dark border-bottom border-5 pb-3"><i class="fas fa-plus-circle"></i> Suggested Domains</h1>
       </div>
     </div>
     <div className="row">
-      <ShowSuggestions showsuggestions={props.suggestions} />
+      <ShowSuggestions showsuggestions={props.suggestions} icon={props.icon} />
     </div>
   </div>
 )

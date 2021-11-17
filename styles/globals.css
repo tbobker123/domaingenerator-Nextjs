@@ -18,3 +18,24 @@ a {
 * {
   box-sizing: border-box;
 }
+
+.quick-search{
+  text-decoration:underline;
+  cursor:pointer;
+  font-weight: bold;
+}
+
+.quick-search:hover{
+  text-decoration:none;
+}
+
+
+.mainWrapper{
+  display: flex;
+  flex-direction:column;
+  justify-content: space-between;
+  height:100vh;
+  overflow:auto;
+  backgrouns:#f2f2f2;
+  color: white;
+}

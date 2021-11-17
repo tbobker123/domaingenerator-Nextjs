@@ -6,6 +6,17 @@ import ShowTheSuggestions from '../components/showSuggestions';
 import { GetDomainStatus } from '../common/functions';
 import axios from 'axios';
 import Link from 'next/link'
+import styled from 'styled-components';
+
+const MainWrapper = styled.div`
+  display: flex;
+  flex-direction:column;
+  justify-content: space-between;
+  height:100vh;
+  overflow:auto;
+  backgrouns:#f2f2f2;
+  color: white;
+`;
 
 
 
@@ -15,7 +26,8 @@ function HomePage() {
   const [searchDomain, setSearchdomain] = useState(null);
   const [suggestions, setSuggestions] = useState(null);
   const [background, setBackground] = useState('#f6ffed');
-  const [icon, setIcon] = useState('facheckcircle');
+  const [icon, setIcon] = useState('fa-exclamation-circle');
+
 
   useEffect(()=>{
     if(suggestions !== null){
@@ -24,12 +36,12 @@ function HomePage() {
         GetDomainStatus(links[i].dataset.domain).then((data)=>{
           console.log(data);
           let color = 'white';
-          let icon = '.facheckcircle';
           let status = data.toString();
-          if(status === '3') color = '#f6ffed'; icon='.facheckcircle';
-          if(status === '0') color = '#ffeded'; icon='.facheckcircle';
-          if(status === '2') color = '#fff9ed'; icon='.faexclationcircle';
+          if(status === '3') color = '#f6ffed'; icon='.fa-exclamation-circle';
+          if(status === '0') color = '#ffeded'; icon='.fa-exclamation-circle';
+          if(status === '2') color = '#fff9ed'; icon='.fa-check-circle';
           links[i].parentNode.style.background = color;
+          console.log(links[i].querySelector(icon));
           //links[i].querySelector(icon).style.display='inline';
           links[i].style.fontWeight = 'bold';
         })
@@ -63,29 +75,33 @@ function HomePage() {
   return (
 
   <>
-   <div className="d-flex flex-column align-self-end text-white align-items-center" style={{"height":"100vh","overflow":"auto", "background":"#f2f2f2"}}>
+   <MainWrapper>
 
       <Header handleSubmit={handleSubmit} thesuggestions={setSuggestions} />
 
       <div className="bg-white align-self-stretch">
+
         {suggestions == null
           ?
           <Frontpage />
           :
           <>
-          <PopularExtensions domain={searchDomain} />
-          <ShowTheSuggestions suggestions={suggestions} />
+          <PopularExtensions domain={searchDomain} background={background} icon={icon} />
+          <ShowTheSuggestions suggestions={suggestions} background={background} icon={icon}  />
           </>
-        }
+          }
       </div>
 
-  </div>
+      <div className="text-center p-3 text-dark">
+        <p className="font-weight-bold"><strong>Copyright © 2021 DomainGenerator.app</strong></p>
 
+        <div className="text-center">
+            We are proudly hosted by <a href="https://www.a2hosting.es?aid=60f454f2127f1&amp;bid=12804d06" target="_top">
+            <strong>A2 Hosting</strong><br/></a><img src="https://affiliates.a2hosting.com/scripts/9u7waif7le4?aid=60f454f2127f1&amp;bid=12804d06" width="1" height="1" alt="" />
+        </div>
+      </div>
 
-  <div className="bg-dark text-center p-3 h-25 text-white">
-    <p>Copyright © 2021 DomainGenerator.app</p>
-  </div>
-
+  </MainWrapper>
   </>
 
   );
