@@ -57,7 +57,7 @@ function About() {
                  It is the difference between success and failure. But finding a new business domain name should be fun, not stressful.
                </p>
                <p>
-                 That's what Domain Generator App is all about. Bringing the joy back to finding a great domain name. It should be exciting, not full of
+                 That&apos;s what Domain Generator App is all about. Bringing the joy back to finding a great domain name. It should be exciting, not full of
                  disapointment.
                </p>
            </div>

@@ -61,7 +61,7 @@ const ShowTheSuggestions = (props) => (
   <div className="container">
     <div className="row">
       <div className="col">
-        <h1 className="text-dark border-bottom border-5 pb-3"><i class="fas fa-plus-circle"></i> Suggested Domains</h1>
+        <h1 className="text-dark border-bottom border-5 pb-3"><i className="fas fa-plus-circle"></i> Suggested Domains</h1>
       </div>
     </div>
     <div className="row">
