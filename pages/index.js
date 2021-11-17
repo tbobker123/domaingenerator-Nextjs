@@ -7,6 +7,8 @@ import { GetDomainStatus } from '../common/functions';
 import axios from 'axios';
 import Link from 'next/link'
 import styled from 'styled-components';
+import * as ga from '../lib/ga'
+import SearchBox from '../components/searchBox';
 
 const MainWrapper = styled.div`
   display: flex;
@@ -28,7 +30,6 @@ function HomePage() {
   const [background, setBackground] = useState('#f6ffed');
   const [icon, setIcon] = useState('fa-exclamation-circle');
 
-
   useEffect(()=>{
     if(suggestions !== null){
       const links = document.getElementsByClassName('generated-domain-name');
@@ -47,16 +48,20 @@ function HomePage() {
         })
       }
     }
-
   })
 
 
     const handleSubmit = (event) => {
       event.preventDefault();
       let keyword = event.target.name.value;
+      ga.event({
+        action: "search",
+        params : {
+          search_term: keyword
+        }
+      })
       setSearchdomain(keyword);
       const tlds = '.com,.net,.io,.org,.co,.xyz,.app,.us';
-
       let queryPath = `https://sugapi.verisign-grs.com/ns-api/2.0/suggest?include-registered=false&tlds=${tlds}&include-suggestion-type=true&sensitive-content-filter=true&use-numbers=true&max-length=20&lang=eng&max-results=100&name=${keyword}&use-idns=false`
 
           axios.get(queryPath).then(function(response){
@@ -77,7 +82,9 @@ function HomePage() {
   <>
    <MainWrapper>
 
-      <Header handleSubmit={handleSubmit} thesuggestions={setSuggestions} />
+      <Header thesuggestions={setSuggestions}>
+        <SearchBox handleSubmit={handleSubmit} />
+      </Header>
 
       <div className="bg-white align-self-stretch">
 
@@ -93,7 +100,11 @@ function HomePage() {
       </div>
 
       <div className="text-center p-3 text-dark">
-        <p className="font-weight-bold"><strong>Copyright © 2021 DomainGenerator.app</strong></p>
+        <p className="font-weight-bold">
+          <p><Link href="/about">About Us</Link></p>
+          <strong>Copyright © 2021 DomainGenerator.app</strong>
+        </p>
+
 
         <div className="text-center">
             We are proudly hosted by <a href="https://www.a2hosting.es?aid=60f454f2127f1&amp;bid=12804d06" target="_top">

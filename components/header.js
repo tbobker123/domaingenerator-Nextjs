@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import SearchBox from './searchBox';
 import Router from 'next/router'
 import Image from 'next/image'
 import styled from 'styled-components';
@@ -17,11 +16,11 @@ const Wrapper = styled.div`
   background: #e9ecef;
 `;
 
-export default function Header(props){
+export default function Header({children, ...props}){
 
   const handleClick = (e) => {
     e.preventDefault();
-    props.thesuggestions(null);
+    props.thesuggestions && props.thesuggestions(null)
     Router.push('/');
   }
 
@@ -36,7 +35,7 @@ export default function Header(props){
         </a>
       </Link>
       <div className="mb-3"></div>
-      <SearchBox handleSubmit={props.handleSubmit} />
+      {children}
     </div>
     </div>
   )

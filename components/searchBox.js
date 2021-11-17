@@ -5,19 +5,6 @@ function SearchBox (props){
   const submitButton = useRef(null);
   const searchInput = useRef(null);
 
-  const PrePopulate = [
-    'music',
-    'flights',
-    'holiday',
-    'property',
-    'gadget'
-  ]
-
-  const PopulateSearch = (q) =>{
-    console.log(q.item)
-    searchInput.current.value=q.item
-    submitButton.current.submit();
-  }
 
   return (
     <>
@@ -29,12 +16,6 @@ function SearchBox (props){
         <button type="submit" className="btn btn-outline-primary">search</button>
       </div>
       </form>
-      <strong>Try:</strong>
-        {
-          PrePopulate.map((item, index) => (
-            <span key={index} className="quick-search m-1" onClick={() => PopulateSearch({item})}>{item}</span>,
-          ))
-        }
     </div>
     </>
   )

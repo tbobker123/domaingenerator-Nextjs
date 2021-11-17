@@ -90,7 +90,7 @@ const PopularExtensions = styled( ({className, ...props}) => (
     </div>
     <div className="row">
       <div className="col">
-        <h1 className="text-dark border-bottom border-5 pb-3"><i class="fas fa-plus-circle"></i> Popular Extensions</h1>
+        <h1 className="text-dark border-bottom border-5 pb-3"><i className="fas fa-plus-circle"></i> Popular Extensions</h1>
       </div>
     </div>
     <div className="row">
