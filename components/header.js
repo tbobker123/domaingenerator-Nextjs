@@ -28,7 +28,7 @@ export default function Header(props){
 
   return (
     <div>
-    <div className=" p-4 mb-5 text-center">
+    <div className=" p-4 pb-0 mb-0 text-center">
 
       <Link href="/">
         <a style={{"textDecoration": "none"}} className="text-dark" onClick={handleClick}>
