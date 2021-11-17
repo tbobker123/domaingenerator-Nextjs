@@ -3,6 +3,11 @@ import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import Header from '../components/header';
 
+const H1 = styled.h1`
+  font-size: 72px;
+  font-weight:900;
+`;
+
 const MainWrapper = styled.div`
   display: flex;
   flex-direction:column;
@@ -28,10 +33,6 @@ const MainWrapper = styled.div`
   }
 `;
 
-const H1 = styled.h1`
-  font-size: 72px;
-  font-weight:900;
-`;
 
 function About() {
 
