@@ -101,13 +101,13 @@ function HomePage() {
 
       <div className="text-center p-3 text-dark">
         <p className="font-weight-bold">
-          <p><Link href="/about">About Us</Link></p>
+          <p><Link href="/about">About Us</Link>&nbsp;&nbsp;<Link href="/blog">Blog</Link></p>
           <strong>Copyright © 2021 DomainGenerator.app</strong>
         </p>
 
 
         <div className="text-center">
-            We are proudly hosted by <a href="https://www.a2hosting.es?aid=60f454f2127f1&amp;bid=12804d06" target="_top">
+            We proudly recommend <a href="https://www.a2hosting.es?aid=60f454f2127f1&amp;bid=12804d06" target="_top">
             <strong>A2 Hosting</strong><br/></a><img src="https://affiliates.a2hosting.com/scripts/9u7waif7le4?aid=60f454f2127f1&amp;bid=12804d06" width="1" height="1" alt="" />
         </div>
       </div>
