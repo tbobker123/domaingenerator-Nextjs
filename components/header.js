@@ -31,7 +31,7 @@ export default function Header({children, ...props}){
 
       <Link href="/">
         <a style={{"textDecoration": "none"}} className="text-dark" onClick={handleClick}>
-        <Image src="/static/images/logo.svg" height={200} width={200} />
+        <Image src={process.env.NEXT_PUBLIC_LOGO} height={200} width={200} />
         </a>
       </Link>
       <div className="mb-3"></div>

@@ -47,10 +47,10 @@ const StyledContainer = styled(Container)`
     }
     h3{
       font-size:20px;
-      font-weight:bold;
       text-align:center;
       padding: 24px 200px 0;
       line-height: 30px;
+      margin-bottom:20px;
     }
   }
 `;
@@ -62,7 +62,7 @@ export default function Frontpage() {
     <StyledContainer>
 
       <h1 className="text-dark"><strong>Domain Name Generator</strong></h1>
-      <h3 className="text-dark mb-2">Instantly generate creative domain name ideas by entering some words you want to include in your domain name.</h3>
+      <h3 className="text-dark mb-2 font-weight-normal">Instantly generate creative domain name ideas by entering some words you want to include in your domain name.</h3>
 
 
       <div className="row">
