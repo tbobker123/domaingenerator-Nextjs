@@ -1,5 +1,5 @@
 import Link from 'next/link'
-
+import Image from 'next/image'
 
 
 const Footer = () => (
@@ -16,7 +16,6 @@ const Footer = () => (
                 A2 Hosting
               </Link>
             </strong>
-            <br /><img src="https://affiliates.a2hosting.com/scripts/9u7waif7le4?aid=60f454f2127f1&amp;bid=12804d06" width="1" height="1" alt="" />
         </div>
       </div>
 )

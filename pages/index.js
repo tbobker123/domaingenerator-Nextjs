@@ -31,6 +31,7 @@ function HomePage() {
   const [background, setBackground] = useState('#f6ffed');
   const [icon, setIcon] = useState('fa-exclamation-circle');
 
+
   useEffect(()=>{
     if(suggestions !== null){
       const links = document.getElementsByClassName('generated-domain-name');
