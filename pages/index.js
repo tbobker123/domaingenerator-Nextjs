@@ -40,12 +40,10 @@ function HomePage() {
           console.log(data);
           let color = 'white';
           let status = data.toString();
-          if(status === '3') color = '#f6ffed'; icon='.fa-exclamation-circle';
-          if(status === '0') color = '#ffeded'; icon='.fa-exclamation-circle';
-          if(status === '2') color = '#fff9ed'; icon='.fa-check-circle';
+          if(status === '3') color = '#f6ffed';
+          if(status === '0') color = '#ffeded';
+          if(status === '2') color = '#fff9ed';
           links[i].parentNode.style.background = color;
-          console.log(links[i].querySelector(icon));
-          //links[i].querySelector(icon).style.display='inline';
           links[i].style.fontWeight = 'bold';
         })
       }
@@ -53,46 +51,39 @@ function HomePage() {
   })
 
 
-    const handleSubmit = (event) => {
-      event.preventDefault();
-      let keyword = event.target.name.value;
-      ga.event({
-        action: "search",
-        params : {
-          search_term: keyword
-        }
-      })
-      setSearchdomain(keyword);
-      const tlds = '.com,.net,.io,.org,.co,.xyz,.app,.us';
-      let queryPath = `https://sugapi.verisign-grs.com/ns-api/2.0/suggest?include-registered=false&tlds=${tlds}&include-suggestion-type=true&sensitive-content-filter=true&use-numbers=true&max-length=20&lang=eng&max-results=100&name=${keyword}&use-idns=false`
-
-          axios.get(queryPath).then(function(response){
-            let domainnames = [];
-
-            response.data.results.forEach(item => domainnames.push(item.name))
-            //console.log(domainnames);
-            setSuggestions(domainnames);
-          }).catch(function(error){
-              console.log(error);
-              setSuggestions(["error"]);
-          });
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    let keyword = event.target.name.value;
+    ga.event({
+      action: "search",
+      params : {
+        search_term: keyword
       }
+    })
+    setSearchdomain(keyword);
+    const tlds = '.com,.net,.io,.org,.co,.xyz,.app,.us';
+    let queryPath = `https://sugapi.verisign-grs.com/ns-api/2.0/suggest?include-registered=false&tlds=${tlds}&include-suggestion-type=true&sensitive-content-filter=true&use-numbers=true&max-length=20&lang=eng&max-results=100&name=${keyword}&use-idns=false`
+
+        axios.get(queryPath).then(function(response){
+          let domainnames = [];
+          response.data.results.forEach(item => domainnames.push(item.name))
+          setSuggestions(domainnames);
+        }).catch(function(error){
+            console.log(error);
+            setSuggestions(["error"]);
+        });
+    }
 
 
   return (
 
-  <>
    <MainWrapper>
-
       <Header thesuggestions={setSuggestions}>
         <SearchBox handleSubmit={handleSubmit} />
       </Header>
-
       <div className="bg-white align-self-stretch">
-
         {suggestions == null
-          ?
-          <Frontpage />
+          ? <Frontpage />
           :
           <>
           <PopularExtensions domain={searchDomain} background={background} icon={icon} />
@@ -100,11 +91,8 @@ function HomePage() {
           </>
           }
       </div>
-
       <Footer />
-
   </MainWrapper>
-  </>
 
   );
 }
