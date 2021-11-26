@@ -84,7 +84,7 @@ function Blog({ posts }) {
       </Header>
        <div className="bg-white container w-100 flex-div" style={{"maxWidth":"1200px"}}>
            <div className="container text-dark text-left">
-              {posts.length > 1 ? <ListBlogPosts posts={posts} /> : <NoBlogPosts />}
+              {posts.length > 0 ? <ListBlogPosts posts={posts} /> : <NoBlogPosts />}
            </div>
        </div>
        <Footer />

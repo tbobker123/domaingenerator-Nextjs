@@ -16,6 +16,11 @@ const Wrapper = styled.div`
   background: #e9ecef;
 `;
 
+const SiteName = styled.h1`
+  font-size: 34px;
+  font-weight: 800;
+`
+
 export default function Header({children, ...props}){
 
   const handleClick = (e) => {
@@ -31,7 +36,7 @@ export default function Header({children, ...props}){
 
       <Link href="/">
         <a style={{"textDecoration": "none"}} className="text-dark" onClick={handleClick}>
-        <Image src={process.env.NEXT_PUBLIC_LOGO} height={200} width={200} alt="DomainGenerator - it all starts with a domain name" />
+        <SiteName>{process.env.NEXT_PUBLIC_SITENAME}</SiteName>
         </a>
       </Link>
       <div className="mb-3"></div>

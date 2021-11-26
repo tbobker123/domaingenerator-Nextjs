@@ -51,18 +51,14 @@ export default PostPage;
 export const getStaticPaths = async () => {
   const files = fs.readdirSync(path.join('posts'))
   console.log(files);
-  if(files.length > 0){
-    const paths = files.map(filename => ({
-      params: {
-        slug: filename.replace('.mdx', '')
-      }
-    }))
-    return {
-      paths,
-      fallback: false
+  const paths = files.map(filename => ({
+    params: {
+      slug: filename.replace('.mdx', '')
     }
-  } else {
-    return { paths: [], fallback: false }
+  }))
+  return {
+    paths,
+    fallback: false
   }
 
 }
