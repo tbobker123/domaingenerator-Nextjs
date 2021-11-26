@@ -4,7 +4,7 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import SyntaxHighlighter from 'react-syntax-highlighter'
-import Button from '../../components/Button'
+import Button from '../../components/button'
 import Header from '../../components/header';
 import Footer from '../../components/footer'
 import styled from 'styled-components';
