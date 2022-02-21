@@ -1,23 +1,118 @@
 import { useState, useRef } from 'react';
+import axios from 'axios';
+import * as ga from '../lib/ga'
+import styled from 'styled-components';
 
-function SearchBox (props){
+function SearchBox ({ suggestion, searchDomain, ...props }){
+
 
   const submitButton = useRef(null);
   const searchInput = useRef(null);
 
 
-  return (
-    <>
+  const handleSubmit = (event) => {
+      event.preventDefault();
+      let keyword = event.target.name.value;
+      ga.event({
+        action: "search",
+        params : {
+          search_term: keyword
+        }
+      })
+      searchDomain(keyword);
+      axios.get(`./api/search?q=${keyword}`).then(function(response){
+        let domainnames = [];
+        const resp = response.data.results;
 
-    <div className="container">
-      <form ref={submitButton} onSubmit={props.handleSubmit}>
-      <div className="input-group m-auto" style={{"maxWidth": "400px"}} ref={searchInput}>
-        <input type="search" className="form-control rounded" placeholder="Search" aria-label="Search" aria-describedby="search-addon" name="name" />
-        <button type="submit" className="btn btn-outline-primary">search</button>
+        //console.log(resp);
+
+        resp.forEach((item) => {
+          domainnames.push(item.name);
+        })
+        suggestion(domainnames);
+        console.log(domainnames);
+      }).catch(function(error){
+          console.log(error);
+          suggestion(["error"]);
+      });
+    }
+
+    const QuickSearch = styled.div`
+      font-family: arial;
+      .domain-search{
+        cursor:pointer;
+        margin: 3px;
+      }
+    `;
+
+    const SearchButtonWrapper = styled.div`
+      .domain-search{
+        font-size: 30px;
+      }
+      .domain-search:before{
+        content:none !important;
+      }
+      .search-input{
+        font-family:inherit !important;
+      }
+    `;
+
+    const QuickSearchBtn = (evt) =>{
+      let term = evt.target.innerText;
+      searchInput.current.value=term;
+      console.log(searchInput.current.value);
+      submitButton.current.click();
+    }
+
+
+
+  return (
+
+        <div className="bg-dark text-center p-5">
+          <div className="header-search-area" style={{"position":"relative","top":"25px","padding":"0px 0px"}}>
+            <div className="container">
+              <div className="logo">
+                <div className="clearfix"></div>
+                <div className="logo w-100">
+                  <h1 className="onSearchShowHide text-white"><strong>Looking for a catchy domain name?</strong></h1>
+                  <h5 className="text-white">Search our domain name generator for a memorable name</h5>
+                <div>
+              </div>
+            </div>
+          </div>
+
+
+          <SearchButtonWrapper className="row">
+            <div id="domain-search" className="search index-search col-md-8 offset-md-2 mb-0" style={{"border":"1px solid #14a800"}}>
+                <form onSubmit={handleSubmit} className="w-100">
+                <div className="input-group">
+                  <input ref={searchInput} className="form-control input-lg Search search-input" id="search-input" autoFocus="autofocus" autoComplete="off" name="name" maxLength="253" placeholder="Search for a domain name. . ." type="text" />
+                  <span id="btn_background" className="input-group-btn search-btn">
+                    <button ref={submitButton} id="search-button" className="domain-btn btn btn-info btn-lg Search domain-search" type="submit" value="Search" style={{"color":"#14a800"}}><i className="fas fa-search"></i></button>
+                  </span>
+                </div>
+                </form>
+            </div>
+          </SearchButtonWrapper>
+
+          <QuickSearch className="row">
+            <div className="col-md-8 offset-md-2 mb-5 text-start">
+              <div className="d-block text-white" style={{"color":"#000000aa !important"}}>
+                <span className="font-weight-bold text-white">Try:</span>
+                <span onClick={QuickSearchBtn} className="domain-search text-warning">news</span>,
+                <span onClick={QuickSearchBtn} className="domain-search text-warning">social</span>,
+                <span onClick={QuickSearchBtn} className="domain-search text-warning">shopping</span>,
+                <span onClick={QuickSearchBtn} className="domain-search text-warning">travel</span>,
+                <span onClick={QuickSearchBtn} className="domain-search text-warning">tech</span>
+              </div>
+            </div>
+          </QuickSearch>
+
+        </div>
       </div>
-      </form>
-    </div>
-    </>
+
+      </div>
+
   )
 }
 

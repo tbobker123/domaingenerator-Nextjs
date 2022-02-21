@@ -2,6 +2,7 @@ import Link from 'next/link'
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import Header from '../components/header';
+import Footer from '../components/footer'
 
 const H1 = styled.h1`
   font-size: 72px;
@@ -64,9 +65,7 @@ function About() {
            </div>
        </div>
 
-       <div className="text-center p-3 text-dark flex-div" style={{"maxHeight":"50px"}}>
-         <p className="font-weight-bold"><strong>Copyright © 2021 DomainGenerator.app</strong></p>
-       </div>
+       <Footer />
 
    </MainWrapper>
 

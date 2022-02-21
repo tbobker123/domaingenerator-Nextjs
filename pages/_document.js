@@ -21,6 +21,7 @@ export default class MyDocument extends Document {
         `,
           }}
         />
+        <link href="https://domaingenerator.app/assets/css/style.css" rel="stylesheet" />
         </Head>
         <body>
           <Main />

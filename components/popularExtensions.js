@@ -27,12 +27,13 @@ const Extension = styled( ({ className, ...props }) => {
   const domain = props.domain + "." + props.ext;
 
   return (
-    <div className={`col text-left border-bottom border-1 pb-1` + className} key={props.key}>
+    <div className={`col text-left border-bottom border-1 pb-1 d-flex justify-content-between ` + className} key={props.key}>
         <a data-domain={domain} className="generated-domain-name text-left" key={props.key} target="_blank" rel="noreferrer" href={"https://www.namecheap.com/domains/registration/results/?domain=" + domain}>
         <span className="m-1 fa-exclamation-circle"><i className={`fas fa-exclamation-circle`} style={{"display":"none"}}></i></span>
         <span className="m-1 fa-check-circle"><i className={`fas fa-check-circle`} style={{"display":"none"}}></i></span>
         <span>{domain}</span>
         </a>
+        <button className="p-0 m-0 border-0" style={{"background":"none"}} onClick={() => {props.saveTheDomain(domain)}}><i className="fas fa-save" aria-hidden="true"></i></button>
     </div>
   )
 })`
@@ -58,7 +59,7 @@ const PopularExtensionsWrapper = styled(({ className, ...props }) => (
   <div className={className}>
   {extensions.map((item, index) => {
     return (
-      <Extension key={index} ext={item} domain={props.domain} icon={props.icon} />
+      <Extension key={index} ext={item} domain={props.domain} icon={props.icon} saveTheDomain={props.saveTheDomain} />
     )
   })}
   </div>
@@ -94,7 +95,7 @@ const PopularExtensions = styled( ({className, ...props}) => (
       </div>
     </div>
     <div className="row">
-        <PopularExtensionsWrapper domain={props.domain} icon={props.icon} />
+        <PopularExtensionsWrapper domain={props.domain} icon={props.icon} saveTheDomain={props.saveTheDomain} />
     </div>
   </div>
 ))``;
