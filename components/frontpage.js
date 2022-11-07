@@ -1,7 +1,6 @@
 import Head from 'next/head'
 import * as React from 'react';
 import styled from 'styled-components';
-import Card from 'react-bootstrap/Card'
 import Image from 'next/image'
 
 const Container =  ({ className, children }) => (

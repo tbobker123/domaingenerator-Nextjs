@@ -22,11 +22,11 @@ const TopLinks = styled.div`
 `;
 
 
-
+/*
 const myLoader = ({ src, width, quality }) => {
   return `https://i1.wp.com/flippinmadness.com/wp-content/uploads/2021/09/${src}?fit=372%2C57&ssl=1`
 }
-
+*/
 export default function Header({children, thesuggestions}){
 
   const [openMenu, setOpenMenu] = useState('none');
