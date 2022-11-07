@@ -13,7 +13,7 @@ const FooterContent = styled( ({className, ...props}) => (
     <div className="text-center affiliate">
         We proudly recommend
         <strong className="m-1">
-          <Link href={process.env.NEXT_PUBLIC_A2_HOSTING_AFFILIATE} target="_top">
+          <Link href="https://namecheap.com" target="_top">
             <a>A2 Hosting</a>
           </Link>
         </strong>

@@ -21,12 +21,6 @@ const TopLinks = styled.div`
   }
 `;
 
-
-
-const myLoader = ({ src, width, quality }) => {
-  return `https://i1.wp.com/flippinmadness.com/wp-content/uploads/2021/09/${src}?fit=372%2C57&ssl=1`
-}
-
 export default function Header({children, thesuggestions}){
 
   const [openMenu, setOpenMenu] = useState('none');
@@ -100,13 +94,10 @@ export default function Header({children, thesuggestions}){
         <Nav className="me-auto">
         </Nav>
         <Nav>
-          <Nav.Link eventKey={2} href="https://flippinmadness.com">Blog</Nav.Link>
           <NavDropdown title="Tools" id="collasible-nav-dropdown">
             <NavDropdown.Item href="./business-name-generator">Business Name Generator</NavDropdown.Item>
             <NavDropdown.Item href="./secure-password-generator">Secure Password Generator</NavDropdown.Item>
             <NavDropdown.Item href="./timestamp-generator">Timestamp Generator</NavDropdown.Item>
-            <NavDropdown.Divider />
-            <NavDropdown.Item href="#action/3.4">Recommended Hosting</NavDropdown.Item>
           </NavDropdown>
         </Nav>
         <div style={{"position":"relative"}}>&nbsp;&nbsp;&nbsp;&nbsp;</div>

@@ -5,10 +5,15 @@ import ListGroup from 'react-bootstrap/ListGroup'
 
 
 
-const getSavedDomains = () => {
+const GetSavedDomains = () => {
   let d = localStorage.getItem('domains');
   if(d !== null){
-    return JSON.parse(d);
+    const domains = JSON.parse(d);
+     return domains.map(dn => {
+      return (
+        <ListGroup.Item>{dn}</ListGroup.Item>
+      );
+    })
   } else {
     return [];
   }
@@ -38,12 +43,12 @@ function SavedDomains(){
       >
         <Modal.Header closeButton>
           <Modal.Title id="contained-modal-title-vcenter">
-            Saved domain list
+            Saved Domains
           </Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <ListGroup>
-          <ListGroup.Item></ListGroup.Item>
+          <GetSavedDomains />
           </ListGroup>
         </Modal.Body>
       </Modal>

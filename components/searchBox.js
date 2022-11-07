@@ -83,7 +83,7 @@ function SearchBox ({ suggestion, searchDomain, ...props }){
 
 
           <SearchButtonWrapper className="row">
-            <div id="domain-search" className="search index-search col-md-8 offset-md-2 mb-0" style={{"border":"1px solid #14a800"}}>
+            <div id="domain-search" className="search index-search col-md-8 offset-md-2 mb-0">
                 <form onSubmit={handleSubmit} className="w-100">
                 <div className="input-group">
                   <input ref={searchInput} className="form-control input-lg Search search-input" id="search-input" autoFocus="autofocus" autoComplete="off" name="name" maxLength="253" placeholder="Search for a domain name. . ." type="text" />
