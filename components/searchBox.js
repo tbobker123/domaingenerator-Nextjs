@@ -14,12 +14,6 @@ function SearchBox ({ suggestion, searchDomain, ...props }){
   const handleSubmit = (event) => {
       event.preventDefault();
       let keyword = event.target.name.value;
-      /*ga.event({
-        action: "search",
-        params : {
-          search_term: keyword
-        }
-      })*/
       searchDomain(keyword);
 
       GetDomainSuggestions(keyword).then( response => {
@@ -35,22 +29,6 @@ function SearchBox ({ suggestion, searchDomain, ...props }){
         console.log(error);
         suggestion(["error"]);
       });
-
-
-      /*axios.get(`./api/search?q=${keyword}`).then(function(response){
-        let domainnames = [];
-        const resp = response.data.results;
-
-        resp.forEach((item) => {
-          domainnames.push(item.name);
-        })
-        suggestion(domainnames);
-        console.log(domainnames);
-      }).catch(function(error){
-          console.log(error);
-          suggestion(["error"]);
-      });
-      */
     }
 
     const QuickSearch = styled.div`
