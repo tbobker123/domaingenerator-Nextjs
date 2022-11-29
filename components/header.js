@@ -1,13 +1,9 @@
 import Link from 'next/link'
 import Router from 'next/router'
-import Image from 'next/image'
 import styled from 'styled-components';
-import NavDropdown from 'react-bootstrap/NavDropdown'
 import Navbar from 'react-bootstrap/Navbar'
 import Nav from 'react-bootstrap/Nav'
 import Container from 'react-bootstrap/Container'
-import Row from 'react-bootstrap/Row'
-import Col from 'react-bootstrap/Col'
 import SavedDomains from './savedDomains'
 import { useState } from 'react';
 
@@ -75,40 +71,33 @@ export default function Header({children, thesuggestions}){
 
   return (
 
-<>
-  <div className="header-top-area clearfix bg-light">
-    <div className="container">
+    <>
+      <div className="header-top-area clearfix bg-light">
+        <div className="container">
 
 
-    <Navbar collapseOnSelect expand="lg" bg="light" variant="light">
-      <Container>
-      <Navbar.Brand href={handleClick}>
-      <h1>
-        <Link href="/">
-          <a style={{"color":"black", "textDecoration": "none"}}>domaingenerator.app</a>
-        </Link>
-        </h1>
-      </Navbar.Brand>
-      <Navbar.Toggle aria-controls="responsive-navbar-nav" />
-      <Navbar.Collapse id="responsive-navbar-nav">
-        <Nav className="me-auto">
-        </Nav>
-        <Nav>
-          <NavDropdown title="Tools" id="collasible-nav-dropdown">
-            <NavDropdown.Item href="./business-name-generator">Business Name Generator</NavDropdown.Item>
-            <NavDropdown.Item href="./secure-password-generator">Secure Password Generator</NavDropdown.Item>
-            <NavDropdown.Item href="./timestamp-generator">Timestamp Generator</NavDropdown.Item>
-          </NavDropdown>
-        </Nav>
-        <div style={{"position":"relative"}}>&nbsp;&nbsp;&nbsp;&nbsp;</div>
-        <SavedDomains />
-      </Navbar.Collapse>
-      </Container>
-    </Navbar>
+        <Navbar collapseOnSelect expand="lg" bg="light" variant="light">
+          <Container>
+          <Navbar.Brand href={handleClick}>
+          <h1>
+            <Link href="/">
+              <a className="text-dark text-decoration-none fw-bold">DomainGenerator</a>
+            </Link>
+            </h1>
+          </Navbar.Brand>
+          <Navbar.Toggle aria-controls="responsive-navbar-nav" />
+          <Navbar.Collapse id="responsive-navbar-nav">
+            <Nav className="me-auto">
+            </Nav>
+            <div style={{"position":"relative"}}>&nbsp;&nbsp;&nbsp;&nbsp;</div>
+            <SavedDomains />
+          </Navbar.Collapse>
+          </Container>
+        </Navbar>
 
-    </div>
-  </div>
+        </div>
+      </div>
 
-</>
+    </>
   )
 }

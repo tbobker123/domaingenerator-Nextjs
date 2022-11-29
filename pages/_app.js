@@ -6,7 +6,6 @@ import * as ga from '../lib/ga'
 import { useEffect } from 'react'
 import { useRouter } from 'next/router'
 config.autoAddCss = false;
-import { saveTheDomain } from '../common/functions'
 
 function MyApp({ Component, pageProps }) {
 

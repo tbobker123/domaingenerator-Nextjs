@@ -2,6 +2,7 @@ import { useState, useRef } from 'react';
 import axios from 'axios';
 import * as ga from '../lib/ga'
 import styled from 'styled-components';
+import { GetDomainSuggestions } from '../common/search';
 
 function SearchBox ({ suggestion, searchDomain, ...props }){
 
@@ -13,18 +14,32 @@ function SearchBox ({ suggestion, searchDomain, ...props }){
   const handleSubmit = (event) => {
       event.preventDefault();
       let keyword = event.target.name.value;
-      ga.event({
+      /*ga.event({
         action: "search",
         params : {
           search_term: keyword
         }
-      })
+      })*/
       searchDomain(keyword);
-      axios.get(`./api/search?q=${keyword}`).then(function(response){
+
+      GetDomainSuggestions(keyword).then( response => {
+        let domainnames = [];
+        const resp = response.results;
+
+        resp.forEach((item) => {
+          domainnames.push(item.name);
+        })
+        suggestion(domainnames);
+        console.log(domainnames);
+      }).catch( error => {
+        console.log(error);
+        suggestion(["error"]);
+      });
+
+
+      /*axios.get(`./api/search?q=${keyword}`).then(function(response){
         let domainnames = [];
         const resp = response.data.results;
-
-        //console.log(resp);
 
         resp.forEach((item) => {
           domainnames.push(item.name);
@@ -35,6 +50,7 @@ function SearchBox ({ suggestion, searchDomain, ...props }){
           console.log(error);
           suggestion(["error"]);
       });
+      */
     }
 
     const QuickSearch = styled.div`
@@ -88,7 +104,7 @@ function SearchBox ({ suggestion, searchDomain, ...props }){
                 <div className="input-group">
                   <input ref={searchInput} className="form-control input-lg Search search-input" id="search-input" autoFocus="autofocus" autoComplete="off" name="name" maxLength="253" placeholder="Search for a domain name. . ." type="text" />
                   <span id="btn_background" className="input-group-btn search-btn">
-                    <button ref={submitButton} id="search-button" className="domain-btn btn btn-info btn-lg Search domain-search" type="submit" value="Search" style={{"color":"#14a800"}}><i className="fas fa-search"></i></button>
+                    <button ref={submitButton} id="search-button" className="domain-btn btn btn-success btn-lg Search domain-search" type="submit" value="Search" style={{"color":"#14a800"}}><i className="fas fa-search text-white"></i></button>
                   </span>
                 </div>
                 </form>
@@ -97,7 +113,7 @@ function SearchBox ({ suggestion, searchDomain, ...props }){
 
           <QuickSearch className="row">
             <div className="col-md-8 offset-md-2 mb-5 text-start">
-              <div className="d-block text-white" style={{"color":"#000000aa !important"}}>
+              <div className="d-block text-white fs-4">
                 <span className="font-weight-bold text-white">Try:</span>
                 <span onClick={QuickSearchBtn} className="domain-search text-warning">news</span>,
                 <span onClick={QuickSearchBtn} className="domain-search text-warning">social</span>,

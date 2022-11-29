@@ -9,9 +9,11 @@ const GetSavedDomains = () => {
   let d = localStorage.getItem('domains');
   if(d !== null){
     const domains = JSON.parse(d);
+    let x = 0;
      return domains.map(dn => {
+      x ++;
       return (
-        <ListGroup.Item>{dn}</ListGroup.Item>
+        <ListGroup.Item key={x}>{dn}</ListGroup.Item>
       );
     })
   } else {
