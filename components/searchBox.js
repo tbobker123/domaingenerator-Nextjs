@@ -23,6 +23,8 @@ function SearchBox ({ suggestion, searchDomain, ...props }){
         resp.forEach((item) => {
           domainnames.push(item.name);
         })
+
+
         suggestion(domainnames);
         console.log(domainnames);
       }).catch( error => {

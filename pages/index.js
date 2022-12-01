@@ -42,9 +42,8 @@ function HomePage() {
         GetDomainStatus(links[i].dataset.domain).then((data)=>{
           let color = 'white';
           let status = data.toString();
-          if(status === '3') color = '#f6ffed';
-          if(status === '0') color = '#ffeded';
-          if(status === '2') color = '#fff9ed';
+          if(status === 'true') color = '#f6ffed';
+          if(status === 'false') color = '#ffeded';
           links[i].parentNode.style.background = color;
           links[i].style.fontWeight = 'bold';
         })
