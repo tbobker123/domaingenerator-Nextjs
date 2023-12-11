@@ -39,7 +39,6 @@ const ShowSuggestions = styled(({ className, ...props }) => (
     })}
   </div>
 ))`
-
   width: 1200px;
   margin: auto;
   margin-top: 30px;

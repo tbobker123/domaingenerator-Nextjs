@@ -85,7 +85,7 @@ export default function Header({children, thesuggestions}){
       <Navbar.Brand href={handleClick}>
       <h1>
         <Link href="/">
-          <a style={{"color":"black", "textDecoration": "none"}}>domaingenerator.app</a>
+          <a style={{"color":"black", "textDecoration": "none", "fontWeight": "900"}}>Netsync.live</a>
         </Link>
         </h1>
       </Navbar.Brand>
