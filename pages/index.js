@@ -50,7 +50,7 @@ function HomePage() {
         })
       }
     }
-  })
+  }, [suggestions])
 
   const filterResults = (e) => {
     let value = e.target.innerHTML.toLowerCase();

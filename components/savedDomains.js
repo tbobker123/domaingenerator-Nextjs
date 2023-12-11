@@ -78,7 +78,7 @@ function SavedDomains(){
               <ListGroup.Item key={index} style={getStyle(domainStatuses[dn])}>
                 <div className="d-flex justify-content-between">
                   <div>
-                    <a href={`https://www.namecheap.com/domains/registration/results/?domain=${dn}`} target="_blank">
+                    <a href={`https://www.namecheap.com/domains/registration/results/?domain=${dn}`} target="_blank" rel="noopener noreferrer">
                       {dn}
                     </a>
                   </div>
