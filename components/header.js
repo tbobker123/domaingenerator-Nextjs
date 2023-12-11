@@ -21,6 +21,15 @@ const TopLinks = styled.div`
   }
 `;
 
+const NavItem = styled.nav`
+&hover li.dropdown-menu {
+  display: block;
+}
+font-family: inherit;
+`;
+
+
+
 export default function Header({children, thesuggestions}){
 
   const [openMenu, setOpenMenu] = useState('none');
@@ -39,39 +48,6 @@ export default function Header({children, thesuggestions}){
     }
     console.log(openMenu);
   }
-
-  const NavItem = styled.nav`
-    &hover li.dropdown-menu {
-      display: block;
-    }
-    font-family: inherit;
-  `;
-
-  const CustomMenu = styled.div`
-    display: ${openMenu};
-    position: absolute;
-    z-index: 1000;
-    min-width: 15rem;
-    padding: 0.5rem 0.5rem;
-    margin: 0;
-    font-size: 1rem;
-    color: #212529;
-    text-align: left;
-    list-style: none;
-    background-color: #fff;
-    background-clip: padding-box;
-    border: 1px solid rgba(0, 0, 0, 0.15);
-    border-radius: 0.25rem;
-
-    ul{
-      list-style:none;
-      padding:0;
-      margin:0;
-    }
-  `;
-
-
-
 
   return (
 
