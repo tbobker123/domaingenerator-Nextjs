@@ -14,7 +14,7 @@ const FooterContent = styled( ({className, ...props}) => (
         We proudly recommend
         <strong className="m-1">
           <Link href="https://www.kqzyfj.com/click-100675150-13484397" target="_top">
-            <a>Contabo</a>
+            Contabo
           </Link>
         </strong>
     </div>

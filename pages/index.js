@@ -45,8 +45,10 @@ function HomePage() {
           if(status === '3') color = '#f6ffed';
           if(status === '0') color = '#ffeded';
           if(status === '2') color = '#fff9ed';
-          links[i].parentNode.style.background = color;
-          links[i].style.fontWeight = 'bold';
+          if(typeof links[i] !== 'undefined'){
+            links[i].parentNode.style.background = color;
+            links[i].style.fontWeight = 'bold';
+          }
         })
       }
     }

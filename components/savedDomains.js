@@ -3,6 +3,7 @@ import Modal from 'react-bootstrap/Modal'
 import Button from 'react-bootstrap/Button'
 import ListGroup from 'react-bootstrap/ListGroup'
 import { GetDomainStatus } from '../common/functions';
+import Link from 'next/link'
 
 function getStyle(status) {
   // Define your styles based on the domain status
@@ -78,14 +79,14 @@ function SavedDomains(){
               <ListGroup.Item key={index} style={getStyle(domainStatuses[dn])}>
                 <div className="d-flex justify-content-between">
                   <div>
-                    <a href={`https://www.namecheap.com/domains/registration/results/?domain=${dn}`} target="_blank" rel="noopener noreferrer">
-                      {dn}
-                    </a>
+                  <Link href={`https://www.namecheap.com/domains/registration/results/?domain=${dn}`} className="btn btn-primary">
+                    {dn}
+                  </Link>
                   </div>
                   <div>
-                    <a onClick={() => removeDomain(dn)} className="btn btn-danger">
+                    <Link onClick={() => removeDomain(dn)} className="btn btn-danger">
                       X Remove
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </ListGroup.Item>

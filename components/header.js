@@ -59,11 +59,9 @@ export default function Header({children, thesuggestions}){
     <Navbar collapseOnSelect expand="lg" bg="light" variant="light">
       <Container>
       <Navbar.Brand href={handleClick}>
-      <h1>
-        <Link href="/">
-          <a style={{"color":"black", "textDecoration": "none", "fontWeight": "900"}}>Netsync.live</a>
-        </Link>
-        </h1>
+    
+        <h1><strong style={{"color":"black", "textDecoration": "none", "fontWeight": "900"}}>Netsync.live</strong></h1>
+
       </Navbar.Brand>
       <Navbar.Toggle aria-controls="responsive-navbar-nav" />
       <Navbar.Collapse id="responsive-navbar-nav">

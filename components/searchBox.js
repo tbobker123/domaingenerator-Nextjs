@@ -68,7 +68,7 @@ function SearchBox ({ suggestion, searchDomain, ...props }){
 
   return (
 
-        <div className="bg-dark text-center p-5">
+        <div className="bg-dark text-center p-md-5">
           <div className="header-search-area" style={{"position":"relative","top":"25px","padding":"0px 0px"}}>
             <div className="container">
               <div className="logo">
@@ -88,7 +88,9 @@ function SearchBox ({ suggestion, searchDomain, ...props }){
                 <div className="input-group">
                   <input ref={searchInput} className="form-control input-lg Search search-input" id="search-input" autoFocus="autofocus" autoComplete="off" name="name" maxLength="253" placeholder="Search for a domain name. . ." type="text" />
                   <span id="btn_background" className="input-group-btn search-btn">
-                    <button ref={submitButton} id="search-button" className="domain-btn btn btn-info btn-lg Search domain-search" type="submit" value="Search" style={{"color":"#14a800"}}><i className="fas fa-search"></i></button>
+                    <button ref={submitButton} id="search-button" className="domain-btn btn btn-success btn-lg text-white Search domain-search" type="submit" value="Search" style={{"color":"#14a800"}}>
+                      Search
+                    </button>
                   </span>
                 </div>
                 </form>

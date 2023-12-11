@@ -1,13 +1,22 @@
 import styled from 'styled-components';
+import Link from 'next/link'
 
 const DomainItem = styled(({ className, ...props }) => (
   <div className={`col ${className}  pb-1 d-flex justify-content-between`} key={props.key}>
-    <a data-domain={props.domain} className="generated-domain-name" key={props.key} target="_blank" rel="noreferrer" href={"https://www.namecheap.com/domains/registration/results/?domain=" + props.domain}>
-    <span className="m-1 fa-exclamation-circle"><i className={`fas fa-exclamation-circle`} style={{"display":"none"}}></i></span>
-    <span className="m-1 fa-check-circle"><i className={`fas fa-check-circle`} style={{"display":"none"}}></i></span>
+
+  <Link href={"https://www.namecheap.com/domains/registration/results/?domain=" + props.domain} data-domain={props.domain} className="generated-domain-name" key={props.key} target="_blank" rel="noreferrer">
+      <span className="m-1 fa-exclamation-circle">
+        <i className={`fas fa-exclamation-circle`} style={{"display":"none"}}></i>
+      </span>
+      <span className="m-1 fa-check-circle">
+        <i className={`fas fa-check-circle`} style={{"display":"none"}}></i>
+      </span>
       <span>{props.domain}</span>
-    </a>
-    <button className="p-0 m-0 border-0" style={{"background":"none"}} onClick={() => {props.saveTheDomain(props.domain)}}><i className="fas fa-save" aria-hidden="true"></i></button>
+  </Link>
+
+    <button className="p-0 m-0 border-0" style={{"background":"none"}} onClick={() => {props.saveTheDomain(props.domain)}}>
+      <i className="fas fa-save" aria-hidden="true"></i>
+    </button>
   </div>
 ))`
   background:white;
